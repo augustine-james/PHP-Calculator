@@ -1,0 +1,51 @@
+
+:root{
+	--bg:#0f1724;
+	--panel:#0b1220;
+	--accent:#6ee7b7;
+	--muted:#94a3b8;
+	--btn:#1e293b;
+	--btn-hover:#273444;
+	--danger:#ff6b6b;
+	--glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+	background: linear-gradient(180deg,var(--bg),#071024 120px);
+	color:#e6eef8;
+	display:flex;align-items:center;justify-content:center;
+	padding:32px;
+}
+.calculator-root{width:100%;max-width:420px}
+.calculator{
+	background: linear-gradient(180deg,var(--panel), #071426);
+	padding:18px;border-radius:14px;box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+}
+.display{
+	width:100%;
+	font-size:1.6rem;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);
+	background:var(--glass);color:var(--accent);outline:none;margin-bottom:12px;
+}
+.display:focus{box-shadow:0 0 0 3px rgba(110,231,183,0.08);border-color:rgba(110,231,183,0.18)}
+.status{margin:6px 0;padding:8px;border-radius:6px;font-weight:600}
+.status.ok{background:linear-gradient(90deg, rgba(110,231,183,0.08), rgba(110,231,183,0.03));color:var(--accent)}
+.status.error{background:linear-gradient(90deg, rgba(255,107,107,0.06), rgba(255,107,107,0.02));color:var(--danger)}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.btn{background:var(--btn);border-radius:10px;padding:14px 12px;border:0;color:#e6eef8;font-size:1.05rem;cursor:pointer}
+.btn:hover{background:var(--btn-hover);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus{outline:none;box-shadow:0 0 0 3px rgba(99,102,241,0.08)}
+.btn.op{background:linear-gradient(180deg,#1f2937,#111827);color:var(--accent);font-weight:700}
+.btn.equal{grid-column:3/4;background:linear-gradient(90deg,var(--accent),#34d399);color:#04201c;font-weight:800}
+.btn.func{background:transparent;border:1px solid rgba(255,255,255,0.03)}
+.hint{font-size:0.85rem;color:var(--muted);margin-top:10px;text-align:center}
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+@media (max-width:420px){
+	.calculator{padding:12px;border-radius:12px}
+	.display{font-size:1.25rem}
+	.btn{padding:12px;font-size:1rem}
+}
